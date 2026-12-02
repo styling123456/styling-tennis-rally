@@ -1,0 +1,27 @@
+{
+  "name": "styling-tennis-rally",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env server/index.js --dev",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "compression": "^1.8.2",
+    "express": "^5.3.0",
+    "redis": "^5.12.4",
+    "three": "^0.185.0",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "vite": "^7.3.8"
+  }
+}

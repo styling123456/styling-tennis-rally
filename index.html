@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#09111f">
+  <meta name="description" content="执拍五条悟，在 3D 中央球场挑战夏油杰，或用六位房间码与好友对战。">
+  <title>Styling网球回战 · Styling Game</title>
+  <link rel="icon" type="image/svg+xml" href="/ball.svg">
+  <link rel="stylesheet" href="/client/style.css">
+</head>
+<body>
+<div id="home">
+  <header class="mast"><div class="wrap nav-inner">
+    <a class="wordmark" href="#top" aria-label="Styling Game 比赛大厅"><span data-icon="brand" data-size="34"></span><span>Styling <em>Game</em></span></a>
+    <nav aria-label="主导航"><a class="active" href="#top">比赛大厅</a><a href="#online">好友联机</a><button type="button" data-open-guide>操作指南</button></nav>
+    <div class="nav-end"><span id="health" class="status"><i></i>连接中</span><button class="icon-btn sound-btn" aria-label="关闭音效"></button></div>
+  </div></header>
+  <main id="top" class="wrap lobby">
+    <section class="hero" aria-labelledby="title">
+      <picture><source media="(max-width:700px)" srcset="/art/centre-court-920.webp"><img src="/art/centre-court-1760.webp" width="1760" height="677" fetchpriority="high" alt="银发黑眼罩的五条悟在蓝色中央球场挥拍"></picture>
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <div class="hero-venue"><i></i> CENTRE COURT <span></span> 中央球场</div>
+        <h1 id="title"><span>Styling</span><b>网球回战</b></h1>
+        <p>执拍五条悟，在聚光灯下迎战夏油杰。</p>
+        <div class="hero-actions"><button class="primary start-now" data-mode="quick"><span data-icon="play" data-size="16"></span>快速开赛</button><button class="hero-help" data-open-guide><span data-icon="book" data-size="17"></span>新手指南</button></div>
+      </div>
+      <span class="hero-credit"><i></i> STYLING GAME</span>
+    </section>
+    <aside id="intro" hidden aria-label="新手指南">
+      <strong><span data-icon="book" data-size="17"></span>新手指南</strong><div>按住人物拖动，或用方向键移动。按两次击球发球，靠近来球时回击。球在对方半场弹跳两次，你得分。</div><button id="dismiss-intro" aria-label="收起新手指南"><span data-icon="close" data-size="16"></span></button>
+    </aside>
+    <div class="lobby-grid">
+      <div class="mode-column">
+        <section aria-labelledby="mode-heading"><div class="section-head"><h2 id="mode-heading">比赛模式</h2><span>MATCH MODES</span></div>
+          <div class="mode-grid">
+            <button class="mode-card quick" data-mode="quick"><img src="/art/quick.webp" alt="" width="520" height="520"><span class="mode-en">QUICK MATCH</span><div><h3>快速对战</h3><p>与电脑进行单打对决</p></div></button>
+            <button class="mode-card training" data-mode="training"><img src="/art/training.webp" alt="" width="520" height="520"><span class="mode-en">PRACTICE</span><div><h3>击球训练</h3><p>连续回球，练习击球时机</p></div></button>
+            <button class="mode-card tour" data-mode="tour"><img src="/art/tour.webp" alt="" width="520" height="520"><span class="mode-en">WORLD TOUR</span><div><h3>五轮巡回赛</h3><p>连过五轮，争夺冠军</p></div></button>
+          </div>
+        </section>
+        <section id="online" class="online-box" aria-labelledby="online-heading"><span class="online-icon" data-icon="users" data-size="25"></span><div class="online-label"><h2 id="online-heading">好友联机</h2><p>用六位房间码相约球场</p></div><div class="online-actions"><button class="secondary" data-mode="online"><span data-icon="add" data-size="16"></span>创建房间</button><button class="quiet-btn" id="join"><span data-icon="link" data-size="16"></span>加入房间</button></div></section>
+      </div>
+      <section class="settings" aria-labelledby="settings-heading">
+        <div class="section-head"><h2 id="settings-heading">赛前设置</h2><span data-icon="tune"></span></div>
+        <div class="setting"><label for="surface">场地外观</label><div class="select-wrap"><span class="court-icon" data-icon="court"></span><select id="surface"><option value="hard">蓝色硬地</option><option value="grass">草地</option><option value="clay">红土</option><option value="desert">沙漠</option><option value="coast">海滨</option><option value="moon">月球</option></select><span class="select-arrow" data-icon="chevron" data-size="15"></span></div></div>
+        <fieldset class="setting"><legend>比赛局数</legend><div class="segments" data-setting="games"><button data-value="3">3 局快速赛</button><button data-value="6">6 局比赛</button></div></fieldset>
+        <fieldset class="setting"><legend>电脑难度</legend><div class="segments" data-setting="difficulty"><button data-value="beginner">入门</button><button data-value="club">俱乐部</button><button data-value="expert">高手</button></div></fieldset>
+        <div class="sound-row"><span><span data-icon="volume" data-size="16"></span>赛事音效</span><button id="sound-switch" class="switch" role="switch" aria-label="赛事音效"><i></i></button></div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap footer"><span data-icon="brand" data-size="19"></span><b>Styling Game</b><i></i>Styling网球回战</footer>
+</div>
+<div id="match" hidden>
+  <canvas id="arena" aria-label="3D 网球场，按住自己的球员拖动"></canvas>
+  <header class="game-top"><div class="scoreboard" aria-label="比赛记分牌"><div class="sb-head"><b>Styling Game</b><span id="game-mode"></span><small>局</small><small>分</small></div><div id="score-rows"></div></div>
+    <div class="game-tools"><button class="icon-btn sound-btn" aria-label="关闭音效"></button><button class="icon-btn" id="pause" aria-label="暂停比赛"><span data-icon="pause"></span></button></div>
+  </header>
+  <div id="phase-note" role="status"></div>
+  <div class="game-bottom"><div class="court-info"><b id="game-venue"></b><span id="game-meta"></span></div><div class="shot-pad" aria-label="击球操作">
+    <button data-shot="slice"><span>切削</span><kbd>Q</kbd></button><button data-shot="lob"><span>吊高球</span><kbd>E</kbd></button><button data-shot="power"><span>强力</span><kbd>⇧ 空格</kbd></button><button data-shot="normal"><span data-icon="ball" data-size="18"></span><span>击球</span><kbd>空格</kbd></button>
+  </div></div>
+  <div id="overlay" hidden><div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title"><span id="overlay-icon" class="dialog-icon"></span><h2 id="overlay-title"></h2><div id="overlay-content"></div><div id="overlay-actions"></div></div></div>
+</div>
+<dialog id="dialog"><div class="dialog-top"><span id="dialog-icon" class="dialog-icon"></span><button class="icon-btn" id="dialog-close" aria-label="关闭"><span data-icon="close"></span></button></div><div id="dialog-content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="/client/main.js"></script>
+</body>
+</html>
